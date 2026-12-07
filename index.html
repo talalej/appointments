@@ -245,6 +245,18 @@
 
         appsScriptOrigin = getOriginFromUrl(webAppUrl);
 
+        // Javno zakazivanje: ?publicBooking=<token> otvara javnu stranicu bez prijave
+        var publicToken = (new URLSearchParams(window.location.search).get("publicBooking") || "").trim();
+        if (publicToken) {
+          loginPrompt.style.display = "none";
+          document.body.style.overflow = "hidden";
+          frameContainer.className = "frame-wrap-full";
+          frameContainer.style.display = "block";
+          podesiVisinuEkrana();
+          frame.src = webAppUrl + "?publicBooking=" + encodeURIComponent(publicToken);
+          return;
+        }
+
         var savedToken = localStorage.getItem("user_google_token");
         if (savedToken && jeLiTokenValidan(savedToken)) {
           otvoriAplikaciju(savedToken);
