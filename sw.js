@@ -1,5 +1,5 @@
-const CACHE_NAME = "zakazivac-cache-v2";
-const ASSETS = ["./", "./index.html", "./app.html", "./config.js", "./favicon.png", "./manifest.json"];
+const CACHE_NAME = "zakazivac-cache-v4";
+const ASSETS = ["./", "./index.html", "./app.html", "./config.js", "./favicon.png", "./logoTalalej.png", "./prikaz-aplikacije.png", "./manifest.json"];
 
 // Instalacija Service Worker-a i keširanje osnovnih fajlova
 self.addEventListener("install", (event) => {

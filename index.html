@@ -40,17 +40,11 @@
       h1 { margin: 0; max-width: 650px; font-size: clamp(42px, 5.4vw, 68px); line-height: 1.07; letter-spacing: -.055em; }
       .hero-copy { max-width: 530px; margin: 24px 0 30px; color: #c6ccda; font-size: 18px; line-height: 1.7; }
       .hero-note { margin: 16px 0 0; color: #9da8bd; font-size: 12px; line-height: 1.6; }
-      .preview { position: relative; padding: 22px; border: 1px solid #45516a; border-radius: 20px; background: #222e47; box-shadow: 0 28px 80px #080f1c80; transform: rotate(2deg); }
-      .preview::before { content: ""; position: absolute; inset: -65px; z-index: 0; background: radial-gradient(circle, #536aa95c, transparent 70%); pointer-events: none; }
-      .preview-inner { position: relative; padding: 24px; border-radius: 11px; background: #fff; color: #17213a; }
-      .preview-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #e8ebf3; font-weight: 700; }
-      .preview-head span { color: #929cb0; font-size: 12px; font-weight: 400; }
-      .schedule { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 10px; align-items: center; padding-top: 16px; }
-      .time { color: #a4acbb; font-size: 11px; }
-      .slot { height: 39px; border-radius: 6px; background: #e9edfa; border-left: 3px solid #899be0; }
-      .slot.mint { background: #e2f3ed; border-color: #77baa2; }
-      .slot.yellow { background: #fff3d8; border-color: #e7bf62; }
-      .slot.empty { background: #f6f7fa; border-color: transparent; }
+      .preview { position: relative; min-width: 0; padding: 10px; border: 1px solid #53627a; border-radius: 20px; background: linear-gradient(145deg, #34415b, #1a263e); box-shadow: 0 28px 80px #080f1c80, 0 0 60px #4475b833; }
+      .preview-bar { display: flex; align-items: center; gap: 6px; padding: 4px 5px 12px; }
+      .preview-bar span { width: 7px; height: 7px; border-radius: 50%; background: #718099; }
+      .preview-bar span:first-child { background: #f1bd45; }
+      .preview img { display: block; width: 100%; height: auto; border-radius: 10px; }
       .audience { padding: 42px 0; background: #fff; border-bottom: 1px solid #e9ecf3; }
       .audience-inner { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; }
       .audience .eyebrow { margin: 0; color: #926900; line-height: 1.7; }
@@ -60,15 +54,16 @@
       .section-heading .eyebrow { color: #926900; }
       h2 { margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.15; letter-spacing: -.04em; }
       .section-heading > p:last-child { color: #6b778d; font-size: 18px; line-height: 1.6; }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .card { min-height: 180px; padding: 26px; border: 1px solid #e7eaf1; border-radius: 14px; background: #fff; }
-      .card-number { color: #a37606; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-      .card h3 { margin: 20px 0 9px; font-size: 17px; }
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .card { display: flex; align-items: flex-start; gap: 16px; min-height: 135px; padding: 24px; border: 1px solid #e0e7ed; border-radius: 14px; background: #fff; }
+      .card-icon { flex: 0 0 40px; width: 40px; height: 40px; padding: 9px; border-radius: 9px; background: #e2f3f5; color: #167788; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .card h3 { margin: 0 0 7px; font-size: 17px; }
       .card p { margin: 0; color: #69758a; font-size: 14px; line-height: 1.7; }
       .contact { padding: 65px 0; background: #e9edf7; }
       .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 35px; }
       .contact h2 { font-size: clamp(30px, 3.5vw, 40px); }
       .contact p { max-width: 590px; color: #5c6980; line-height: 1.7; }
+      .contact-details { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
       .contact-links { display: flex; flex-wrap: wrap; gap: 12px 25px; font-weight: 650; }
       .contact-links a { color: #354e83; text-decoration: none; }
       .contact-links a:hover, .nav-links > a:not(.button):hover { text-decoration: underline; }
@@ -76,9 +71,10 @@
       .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
       footer .brand { color: #fff; font-size: 16px; }
       footer .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      .company-logo { flex: 0 0 80px; width: 80px; height: 80px; object-fit: contain; border-radius: 8px; }
       @media (max-width: 760px) {
         .hero { grid-template-columns: 1fr; gap: 45px; padding: 55px 0 72px; }
-        .preview { max-width: 480px; width: 100%; margin: 0 auto; transform: none; }
+        .preview { max-width: 560px; width: 100%; margin: 0 auto; }
         .audience-inner { grid-template-columns: 1fr; gap: 12px; }
         .grid { grid-template-columns: repeat(2, 1fr); }
         .features { padding: 70px 0; }
@@ -90,8 +86,7 @@
         .nav-links > a:not(.button) { display: none; }
         .nav .button { padding: 0 14px; }
         .hero-copy { font-size: 16px; }
-        .preview { padding: 14px; }
-        .preview-inner { padding: 18px; }
+        .preview { padding: 8px; }
         .grid { grid-template-columns: 1fr; }
         .card { min-height: 0; }
         .footer-inner { align-items: flex-start; flex-direction: column; }
@@ -120,17 +115,9 @@
           <a class="button" href="./app.html">Pogledajte aplikaciju <span aria-hidden="true">→</span></a>
           <p class="hero-note">* Za pristup aplikaciji potreban je aktiviran korisnički nalog.</p>
         </div>
-        <div class="preview" aria-hidden="true">
-          <div class="preview-inner">
-            <div class="preview-head">Vaš raspored <span>Pregled termina</span></div>
-            <div class="schedule">
-              <span class="time">09:00</span><div class="slot"></div><div class="slot mint"></div>
-              <span class="time">10:00</span><div class="slot yellow"></div><div class="slot empty"></div>
-              <span class="time">11:00</span><div class="slot empty"></div><div class="slot"></div>
-              <span class="time">12:00</span><div class="slot mint"></div><div class="slot yellow"></div>
-              <span class="time">13:00</span><div class="slot"></div><div class="slot empty"></div>
-            </div>
-          </div>
+        <div class="preview">
+          <div class="preview-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="prikaz-aplikacije.png" alt="Prikaz rasporeda i termina u aplikaciji Zakazivač" width="839" height="768" />
         </div>
       </div>
     </header>
@@ -150,16 +137,16 @@
           <p>Pregledno. Jednostavno. Povezano.</p>
         </div>
         <div class="grid">
-          <article class="card"><span class="card-number">01</span><h3>Pregledan raspored tima</h3><p>Termini, zaposleni i radna mesta na jednom mestu. Promene su vidljive celom timu.</p></article>
-          <article class="card"><span class="card-number">02</span><h3>Brzo pronađite termin</h3><p>Jednostavnom pretragom dođite do klijenta, usluge ili željenog termina.</p></article>
-          <article class="card"><span class="card-number">03</span><h3>Zakazivanje preko interneta</h3><p>Podelite link — klijenti sami biraju uslugu, zaposlenog i slobodan termin.</p></article>
-          <article class="card"><span class="card-number">04</span><h3>Klijenti, usluge i naplata</h3><p>Imenik, cenovnik i evidencija naplate povezani su sa terminima.</p></article>
-          <article class="card"><span class="card-number">05</span><h3>Obaveštenja u aplikaciji</h3><p>Kada je opcija uključena, zaposleni dobija obaveštenje o novom terminu.</p></article>
-          <article class="card"><span class="card-number">06</span><h3>Dnevni izveštaj na email</h3><p>Pregled usluga i naplate pošaljite ručno ili podesite automatsko dnevno slanje.</p></article>
-          <article class="card"><span class="card-number">07</span><h3>Istorija promena termina</h3><p>Proverite ko je i kada kreirao, izmenio ili obrisao termin — sve ostaje zapisano.</p></article>
-          <article class="card"><span class="card-number">08</span><h3>Računar, tablet i telefon</h3><p>Prilagođen prikaz omogućava da pregledate raspored i kada niste za računarom.</p></article>
-          <article class="card"><span class="card-number">09</span><h3>Prijava Google nalogom</h3><p>Koristite svoj Google ili Gmail nalog — bez dodatne lozinke za aplikaciju.*</p></article>
-          <article class="card"><span class="card-number">10</span><h3>Prava pristupa za tim</h3><p>Uloge administratora, menadžera i zaposlenog pomažu da svako vidi ono što mu je potrebno.</p></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 9h18M7 13h3M14 13h3M7 17h3M14 17h3"/></svg><div><h3>Pregledan raspored tima</h3><p>Termini, zaposleni i radna mesta na jednom mestu. Promene su vidljive celom timu.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><div><h3>Brzo pronađite termin</h3><p>Jednostavnom pretragom dođite do klijenta, usluge ili željenog termina.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><h3>Zakazivanje preko interneta</h3><p>Podelite link — klijenti sami biraju uslugu, zaposlenog i slobodan termin.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 9h18M8 14h8M8 17h5"/></svg><div><h3>Klijenti, usluge i naplata</h3><p>Imenik, cenovnik i evidencija naplate povezani su sa terminima.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9ZM10 20h4"/></svg><div><h3>Obaveštenja u aplikaciji</h3><p>Kada je opcija uključena, zaposleni dobija obaveštenje o novom terminu.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><div><h3>Dnevni izveštaj na email</h3><p>Pregled usluga i naplate pošaljite ručno ili podesite automatsko dnevno slanje.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><div><h3>Istorija promena termina</h3><p>Proverite ko je i kada kreirao, izmenio ili obrisao termin — sve ostaje zapisano.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="12" rx="1"/><path d="M7 20h5M9.5 16v4"/><rect x="18" y="10" width="4" height="10" rx="1"/></svg><div><h3>Računar, tablet i telefon</h3><p>Prilagođen prikaz omogućava da pregledate raspored i kada niste za računarom.</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0M18 4v5M15.5 6.5h5"/></svg><div><h3>Prijava Google nalogom</h3><p>Koristite svoj Google ili Gmail nalog — bez dodatne lozinke za aplikaciju.*</p></div></article>
+          <article class="card"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></svg><div><h3>Prava pristupa za tim</h3><p>Uloge administratora, menadžera i zaposlenog pomažu da svako vidi ono što mu je potrebno.</p></div></article>
         </div>
       </section>
 
@@ -168,9 +155,12 @@
           <div>
             <h2>Želite da saznate više?</h2>
             <p>Kontaktirajte nas — rado ćemo vam predstaviti Zakazivač i pomoći da organizacija bude jednostavnija.</p>
-            <div class="contact-links">
-              <a href="mailto:talalejsoftware@gmail.com">talalejsoftware@gmail.com</a>
-              <a href="tel:+381641730907">+381 64 173 09 07</a>
+            <div class="contact-details">
+              <img class="company-logo" src="logoTalalej.png" alt="Talalej Software" />
+              <div class="contact-links">
+                <a href="mailto:talalejsoftware@gmail.com">talalejsoftware@gmail.com</a>
+                <a href="tel:+381641730907">+381 64 173 09 07</a>
+              </div>
             </div>
           </div>
           <a class="button" href="./app.html">Pogledajte aplikaciju <span aria-hidden="true">→</span></a>
