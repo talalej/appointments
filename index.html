@@ -67,7 +67,9 @@
       .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-weight: 650; }
       .contact-links a { color: #354e83; text-decoration: none; }
       .contact-links a:hover, .nav-links > a:not(.button):hover { text-decoration: underline; }
-      .contact-download { margin-top: 20px; }
+      .contact-actions { display: flex; align-items: center; gap: 12px; }
+      .icon-button { width: 48px; min-width: 48px; padding: 0; }
+      .icon-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       footer { padding: 28px 0; background: #111a30; color: #aab4c7; font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
       footer .brand { color: #fff; font-size: 16px; }
@@ -163,9 +165,13 @@
                 <a href="tel:+381641730907">+381 64 173 09 07</a>
               </div>
             </div>
-            <a class="button contact-download" href="./Zakazivac.pdf" download="Zakazivac.pdf">Preuzmite Zakazivač PDF</a>
           </div>
-          <a class="button" href="./app.html">Pogledajte aplikaciju <span aria-hidden="true">→</span></a>
+          <div class="contact-actions">
+            <a class="button icon-button" href="./Zakazivac.pdf" download="Zakazivac.pdf" aria-label="Preuzmi Zakazivač PDF" title="Preuzmi Zakazivač PDF">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+            </a>
+            <a class="button" href="./app.html">Pogledajte aplikaciju <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
     </main>
