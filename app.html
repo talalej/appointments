@@ -118,7 +118,7 @@
     </div>
 
     <div id="frame-container" style="display: none">
-      <iframe id="app-frame" title="Zakazivač"></iframe>
+      <iframe id="app-frame" name="app-frame" title="Zakazivač"></iframe>
     </div>
 
     <script src="config.js"></script>
@@ -172,6 +172,7 @@
 
       function resetujPrijavu(poruka) {
         localStorage.removeItem("user_google_token");
+        sessionStorage.removeItem("user_google_token");
         frameContainer.style.display = "none";
         frame.src = "about:blank";
         loginPrompt.style.display = "flex";
@@ -196,21 +197,32 @@
 
         podesiVisinuEkrana();
 
-        frame.src =
-          webAppUrl +
-          "?token=" +
-          encodeURIComponent(idToken) +
-          "&parentOrigin=" +
-          encodeURIComponent(window.location.origin) +
-          "&launchUrl=" +
-          encodeURIComponent(window.location.origin + window.location.pathname) +
-          "&v=" +
-          encodeURIComponent(appVersion);
+        var form = document.createElement("form");
+        form.method = "post";
+        form.action = webAppUrl;
+        form.target = "app-frame";
+        var fields = {
+          action: "login",
+          credential: idToken,
+          parentOrigin: window.location.origin,
+          launchUrl: window.location.origin + window.location.pathname,
+          v: appVersion,
+        };
+        Object.keys(fields).forEach(function (name) {
+          var input = document.createElement("input");
+          input.type = "hidden";
+          input.name = name;
+          input.value = fields[name];
+          form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+        form.remove();
       }
 
       function handleCredentialResponse(response) {
         var idToken = response.credential;
-        localStorage.setItem("user_google_token", idToken);
+        sessionStorage.setItem("user_google_token", idToken);
         otvoriAplikaciju(idToken);
       }
 
@@ -259,13 +271,14 @@
           return;
         }
 
-        var savedToken = localStorage.getItem("user_google_token");
+        localStorage.removeItem("user_google_token");
+        var savedToken = sessionStorage.getItem("user_google_token");
         if (savedToken && jeLiTokenValidan(savedToken)) {
           otvoriAplikaciju(savedToken);
           return;
         }
 
-        localStorage.removeItem("user_google_token");
+        sessionStorage.removeItem("user_google_token");
 
         var attempts = 0;
         var maxAttempts = 100;

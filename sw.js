@@ -1,4 +1,4 @@
-const CACHE_NAME = "zakazivac-cache-v4";
+const CACHE_NAME = "zakazivac-cache-v5";
 const ASSETS = ["./", "./index.html", "./app.html", "./config.js", "./favicon.png", "./logoTalalej.png", "./prikaz-aplikacije.png", "./manifest.json"];
 
 // Instalacija Service Worker-a i keširanje osnovnih fajlova
